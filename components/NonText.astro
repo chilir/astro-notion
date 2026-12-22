@@ -1,5 +1,4 @@
 ---
-import { Img } from "astro-imagetools/components";
 import { downloadFile } from "../api/utils.ts";
 import Text from "./Text.astro";
 const { as: NonText, block } = Astro.props;
@@ -46,16 +45,11 @@ if (NonText !== "hr") {
     <Fragment>
       {
         contentType === 'image' ?
-        <Img
-        src={filePath}
-        alt={`${fileObj.caption[0]?.plain_text || 'An image from notion'}`}
-        breakpoints={{ maxWidth: 3840 }}
-        loading="lazy"
-        attributes={{
-          img: {
-            class: 'notion-image'
-          },
-        }}
+        <img
+          src={filePath}
+          alt={`${fileObj.caption[0]?.plain_text || 'An image from notion'}`}
+          loading="lazy"
+          class="notion-image"
         /> :
         fileType === 'external' ?
         <iframe class='notion-iframe' src={filePath} title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe> :

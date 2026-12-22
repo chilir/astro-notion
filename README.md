@@ -35,13 +35,12 @@ For more detailed work-through, see [_this tutorial_](https://developers.notion.
 1. Copy the **Internal Integration Token** and create a variable in `.env` and name it `NOTION_API_KEY`.
 2. Create a [Data Source](https://developers.notion.com/docs/working-with-data-sources) for your database (API v5) and set its 32‑character id as `NOTION_DATA_SOURCE_ID` in your `.env`.  
    If you only have the legacy database id, you may set `NOTION_DATABASE_ID`; astro-notion will try to derive the linked data source, but `NOTION_DATA_SOURCE_ID` is recommended.
-3. Astro-notion uses `astro-imagetools` package to display images. Here is an example config code you can copy and use it.
+3. Notion images are downloaded into `public/assets/notion/contents/` during the build and rendered as plain `<img>` elements, so no image integration is required.
 
 ```javascript
 // astro.config.mjs
 
 import { defineConfig } from 'astro/config';
-import { astroImageTools } from 'astro-imagetools';
 
 // https://astro.build/config
 export default defineConfig({
@@ -61,20 +60,5 @@ export default defineConfig({
       external: ['svgo'],
     },
   },
-  experimental: { integrations: true },
-  integrations: [astroImageTools],
-});
-```
-
-```javascript
-// astro-imagetools.config.mjs
-
-// create astro-imagetools.config.mjs
-// in your project root folder
-
-import { defineConfig } from 'astro-imagetools/config';
-
-export default defineConfig({
-  fallbackFormat: 'png',
 });
 ```
